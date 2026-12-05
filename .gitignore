@@ -1,0 +1,9 @@
+# generated and local-only files
+data/.backups/
+__pycache__/
+*.pyc
+.DS_Store
+
+# keep the screenshots themselves
+!assets/shots/*.png
+!assets/shots/*.webp
