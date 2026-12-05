@@ -492,6 +492,32 @@ h2 {
 }
 .case-note svg { margin-top: 3px; flex: 0 0 auto; }
 
+/* project links + extra screenshots */
+.case-links, .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.card-links { margin-top: 18px; }
+.case-links .btn, .card-links .btn { border-radius: 8px; }
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.thumb {
+  width: 150px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #000;
+  cursor: zoom-in;
+  transition: border-color 0.2s ease;
+}
+.thumb:hover { border-color: rgba(243, 237, 227, 0.28); }
+.thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; opacity: 0.82; transition: opacity 0.2s ease; }
+.thumb:hover img { opacity: 1; }
+
 /* ── more projects ────────────────────────────────────────────────────── */
 .more-grid {
   display: grid;

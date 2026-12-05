@@ -1,66 +1,94 @@
 # Portfolio — Aiman Ramli
 
-A single-page portfolio showing the software I've built: the JIEDT journal
-platform, Resume Forge, the N+ Lab Trainer, StudyMate and qwen-webchat.
-
-Plain HTML, CSS and one small JS file. No build step, no framework, no tracker.
+A single-page portfolio of the software I've built, plus a small local editor so
+the content can change without touching HTML.
 
 ```
 portfolio/
-├── index.html          all content (projects, copy, links)
+├── index.html            generated page — don't edit by hand
+├── data/site.json        all content: profile, links, projects, screenshots
+├── data/.backups/        a copy of site.json before every save
 ├── assets/
-│   ├── style.css       design tokens + layout + responsive rules
-│   ├── main.js         scroll reveals, lightbox, live GitHub data
-│   └── shots/          screenshots captured from the running apps
-└── README.md
+│   ├── style.css         design tokens + layout + responsive rules
+│   ├── main.js           scroll reveals, lightbox, live GitHub data
+│   └── shots/            screenshots (PNG + WebP, 1600px max)
+├── tools/
+│   ├── build.py          renders index.html from data/site.json
+│   ├── admin.py          local server: site, editor and JSON API
+│   └── admin.html/.css/.js   the editor UI
+└── serve.sh              one command to run both
 ```
 
-## Run it locally
+## Use it
 
 ```bash
-cd ~/portfolio
-python3 -m http.server 4500
-# open http://127.0.0.1:4500
+./serve.sh
 ```
 
-Opening `index.html` directly with `file://` also works, except the live GitHub
-lookup (browsers block cross-origin fetch from `file://`); the page then keeps
-the saved snapshot and says so.
+- Site: <http://127.0.0.1:4500>
+- Editor: <http://127.0.0.1:4500/admin>
 
-## Edit
+The editor opens by itself. Both live on localhost only.
 
-- **Copy and projects** live in `index.html`. Each project is one `<article>`.
-- **Colours and type** are CSS custom properties at the top of `assets/style.css`.
-- **Screenshots**: replace files in `assets/shots/` (PNG + WebP, 1512×950).
-  The WebP is what visitors download; the PNG is the fallback and what the
-  lightbox opens.
+## Editing
+
+Everything is editable in `/admin`:
+
+| Pane | What it holds |
+| --- | --- |
+| Profile | Name, role, page title, meta description, hero headline and intro |
+| Links & profile | Email, GitHub, LinkedIn, ORCID… with icon, contact-list and nav toggles |
+| Hero stats | The four numbers under the headline |
+| Section headings | The numbered headings between sections |
+| About | Bio paragraphs (blank line = new paragraph) + the “Currently” panel |
+| Stack | The four capability columns |
+| GitHub repos | The public repository rows and the username for live data |
+| Projects | Case studies and project cards, with screenshots |
+| Backup & JSON | Download/import `site.json`, list and delete unused screenshots |
+
+Tips:
+
+- **Case study** = full-width row with a large screenshot in “Selected work”.
+  **Card** = smaller entry in the grid below. The order in the list is the page order.
+- Drag a PNG/JPG onto the screenshots panel (or click it). Each upload is stored as
+  PNG plus WebP, resized to 1600px wide. The first image is the big one, the rest
+  become thumbnails.
+- Write `**bold**`, `*italic*` and `` `code` `` in descriptions and bio text.
+- `Ctrl/⌘ + S` saves. Saving writes `data/site.json`, rebuilds `index.html` and keeps
+  a backup in `data/.backups/` (last 25).
+- Deleting a project leaves its screenshots on disk; they show up under
+  **Backup & JSON → Unused screenshots**, where you can delete them.
+
+## Command line
+
+```bash
+python3 tools/build.py            # rebuild after editing site.json by hand
+python3 tools/build.py --check    # render without writing, show warnings
+python3 tools/admin.py --port 4501 --no-browser
+```
 
 ## Publish
 
-Any static host works, because there is nothing to build.
-
-GitHub Pages:
+The published artifact is static: `index.html` + `assets/`. Nothing to build on the
+host. GitHub Pages:
 
 ```bash
-cd ~/portfolio
-git init -b main
-git add .
-git commit -m "Portfolio: selected work"
+git add -A && git commit -m "Content update"
 git remote add origin git@github.com:aimanniin/aimanniin.github.io.git
 git push -u origin main
 ```
 
-Then in the repository: Settings → Pages → Source: `Deploy from a branch`,
-branch `main`, folder `/ (root)`. The site appears at
-`https://aimanniin.github.io`.
-
-Cloudflare Pages / Netlify: point at the repo, build command empty, output
-directory `/`.
+Settings → Pages → deploy from branch `main`, folder `/ (root)` → site appears at
+`https://aimanniin.github.io`. Any static host works the same way.
 
 ## Notes
 
-- The GitHub section reads `api.github.com` in the browser and updates stars,
-  languages and push dates. Unauthenticated requests are rate-limited to 60 per
-  hour per IP; on failure it falls back to the snapshot already in the HTML.
+- The GitHub section calls `api.github.com` from the browser (60 requests/hour per
+  IP, cached 10 minutes in sessionStorage) and falls back to the values in
+  `data/site.json` when the API refuses.
 - Images are lazy-loaded, the marquee pauses on hover, and everything respects
   `prefers-reduced-motion`.
+- The editor binds to `127.0.0.1`, validates uploads (image type, 12 MB cap) and only
+  writes `data/site.json`, `index.html` and `assets/shots/`.
+- Opening `index.html` straight from disk still works; only the live GitHub lookup
+  needs a server.

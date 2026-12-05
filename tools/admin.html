@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a09'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23d3a770' text-anchor='middle'%3E%E2%9C%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">◈</span>
+    <span>Portfolio <span class="dim">editor</span></span>
+  </div>
+  <p class="crumb" id="crumb">loading…</p>
+  <div class="top-actions">
+    <span class="status" id="status">loading</span>
+    <a class="btn ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
+    <button class="btn primary" id="save" disabled>Save &amp; rebuild <kbd>⌘S</kbd></button>
+  </div>
+</header>
+
+<div id="warnings" class="warnwrap" hidden></div>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Sections"></nav>
+  <main class="pane" id="pane" aria-live="polite">
+    <p class="empty">Loading content…</p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p>Local editor — writes <code>data/site.json</code>, then rebuilds <code>index.html</code>. Backups land in <code>data/.backups/</code>.</p>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="file-picker" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<script src="/admin/app.js"></script>
+</body>
+</html>
