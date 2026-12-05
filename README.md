@@ -17,7 +17,11 @@ portfolio/
 ├── tools/
 │   ├── build.py          renders docs/index.html from data/site.json
 │   ├── admin.py          local server: site, editor and JSON API
-│   └── admin.html/.css/.js   the editor UI
+│   ├── admin.html/.css/.js   the editor UI
+│   ├── open-editor.sh    start the editor and open it in a browser
+│   ├── stop-editor.sh    stop the editor server
+│   ├── install-launchers.sh  put two icons in the app grid + Desktop
+│   └── icons/            launcher icons
 ├── serve.sh              edit + preview locally
 └── publish.sh            rebuild, commit, push
 ```
@@ -37,6 +41,17 @@ cd ~/portfolio
 That is the whole workflow: edit in the browser, save, publish. Nothing else to
 remember. `publish.sh` refuses to make an empty commit and tells you if nothing
 changed.
+
+## Desktop launcher
+
+```bash
+./tools/install-launchers.sh
+```
+
+Installs two entries — **Portfolio Editor** (starts the server if needed, then opens
+`/admin` in your browser) and **Portfolio Editor (Stop)** — into the application grid
+and onto the Desktop, marked trusted so a double-click works. Re-run the installer if
+the folder ever moves, since the launcher holds an absolute path.
 
 ## Editing
 
