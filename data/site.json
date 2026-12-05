@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Aiman Ramli",
+    "name": "Muhammad Aiman bin Ramli",
     "initial": "A",
     "role": "Software developer",
     "title": "Aiman Ramli — Software I've built",
@@ -18,8 +18,8 @@
       "label": "Public repositories",
       "href": "#github"
     },
-    "email": "aimanramli843@gmail.com",
-    "footerNote": "Built by hand — no template, no page builder.",
+    "email": "aiman.ramli@outlook.com",
+    "footerNote": "Still Learning more",
     "knowsAbout": [
       "Next.js",
       "TypeScript",
@@ -34,8 +34,8 @@
   "links": [
     {
       "label": "Email",
-      "value": "aimanramli843@gmail.com",
-      "href": "mailto:aimanramli843@gmail.com",
+      "value": "aiman.ramli@outlook.com",
+      "href": "mailto:aiman.ramli@outlook.com",
       "icon": "mail",
       "showInContact": true
     },
@@ -85,7 +85,7 @@
     "github": {
       "eyebrow": "04 — GitHub",
       "heading": "On the public record.",
-      "lede": "Most of what I build is private or runs on a machine in front of me. These are the public repositories — small experiments, kept honest.",
+      "lede": "The projects above live here in public — source, READMEs and tests. The JIEDT journal platform stays private; everything else is open.",
       "buttonLabel": "@aimanniin",
       "note": "Repository details load live from GitHub."
     },
@@ -170,24 +170,29 @@
     "user": "aimanniin",
     "repos": [
       {
-        "name": "insure",
-        "description": "An early insurance app experiment — download and try it.",
-        "meta": "updated Jul 2024"
+        "name": "resume-forge",
+        "description": "ATS-first résumé builder — parser-safe output, live ATS scoring, PDF import. Browser only.",
+        "meta": "React · TypeScript"
       },
       {
-        "name": "newventure",
-        "description": "Dummy app package for a \"New Venture\" exercise — install notes only.",
-        "meta": "updated Mar 2025"
+        "name": "studymate",
+        "description": "Study assistant grounded in the lecturer's own material, with citations. FastAPI + Ollama.",
+        "meta": "Python · FastAPI"
       },
       {
-        "name": "mee",
-        "description": "Placeholder repository, reserved for a project in progress.",
-        "meta": "updated Sep 2026"
+        "name": "network-plus-lab",
+        "description": "Offline CompTIA Network+ trainer: 151 questions, 146 cards, 11 hands-on labs.",
+        "meta": "Vanilla JS"
       },
       {
-        "name": "aimanniin",
-        "description": "GitHub profile README.",
-        "meta": "updated Sep 2026"
+        "name": "qwen-webchat",
+        "description": "Localhost chat UI for llama-server with tool calls and a searchable web library.",
+        "meta": "Python · llama.cpp"
+      },
+      {
+        "name": "aimanniin.github.io",
+        "description": "This site — hand-written static page with a local editor for projects and screenshots.",
+        "meta": "HTML · CSS · JS"
       }
     ]
   },

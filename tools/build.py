@@ -513,17 +513,19 @@ def github_section(data: dict) -> str:
         return ""
     s = data["sections"].get("github", {})
     lede = f'\n          <p class="section-lede">{inline(s.get("lede"))}</p>' if s.get("lede") else ""
+    repo_icon = (
+        '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">'
+        '<path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h6.7c.4 0 .78.16 1.06.44l2.3 2.3c.28.28.44.66.44 1.06v8.7A1.5 1.5 0 0 1 '
+        '12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-11Z" opacity=".25"/>'
+        '<path d="M4.5 4.5h4M4.5 7h6M4.5 9.5h6M4.5 12h3.5" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>'
+    )
     rows = "".join(
-        '\n        <li class="repo">\n'
-        '          <div class="repo-name"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" '
-        'fill="currentColor"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h6.7c.4 0 .78.16 1.06.44l2.3 2.3c.28.28.44.66.44 '
-        '1.06v8.7A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-11Z" opacity=".25"/><path d="M4.5 4.5h4M4.5 7h6M4.5 '
-        '9.5h6M4.5 12h3.5" stroke="currentColor" stroke-width="1.1" fill="none"/></svg> {name}</div>\n'
+        f'\n        <li class="repo">\n'
+        f'          <div class="repo-name">{repo_icon} {esc(r.get("name"))}</div>\n'
         f'          <p class="repo-desc">{esc(r.get("description"))}</p>\n'
         f'          <span class="repo-meta">{esc(r.get("meta"))}</span>\n'
-        "        </li>"
+        f'        </li>'
         for r in repos
-        for name in [esc(r.get("name"))]
     )
     return f'''
   <section id="github" class="section section-quiet">
