@@ -5,5 +5,5 @@ __pycache__/
 .DS_Store
 
 # keep the screenshots themselves
-!assets/shots/*.png
-!assets/shots/*.webp
+!docs/assets/shots/*.png
+!docs/assets/shots/*.webp

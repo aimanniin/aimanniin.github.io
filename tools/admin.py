@@ -38,7 +38,8 @@ import build as site_build  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "site.json"
-SHOTS = ROOT / "assets" / "shots"
+SITE = ROOT / "docs"          # published folder
+SHOTS = SITE / "assets" / "shots"
 BACKUPS = ROOT / "data" / ".backups"
 TOOLS = Path(__file__).resolve().parent
 
@@ -126,7 +127,7 @@ class Handler(SimpleHTTPRequestHandler):
     server_version = "PortfolioAdmin/1.0"
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
+        super().__init__(*args, directory=str(SITE), **kwargs)
 
     # ── helpers ────────────────────────────────────────────────────
     def _json(self, payload: dict, status: int = 200) -> None:
@@ -164,8 +165,13 @@ class Handler(SimpleHTTPRequestHandler):
         return self.rfile.read(length)
 
     def log_message(self, format: str, *args) -> None:  # noqa: A002 - stdlib signature
-        if "/api/" in (args[0] if args else ""):
-            sys.stderr.write(f"  {args[0]} -> {args[1]}\n")
+        # Keep the terminal readable: one line per request, no crashing on HTTPStatus args.
+        try:
+            line = format % args
+        except (TypeError, ValueError):
+            line = " ".join(str(a) for a in args)
+        if "/api/" in line or "code " in line:
+            sys.stderr.write(f"  {line}\n")
 
     # ── routes ─────────────────────────────────────────────────────
     def do_GET(self) -> None:

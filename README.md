@@ -5,30 +5,38 @@ the content can change without touching HTML.
 
 ```
 portfolio/
-├── index.html            generated page — don't edit by hand
-├── data/site.json        all content: profile, links, projects, screenshots
-├── data/.backups/        a copy of site.json before every save
-├── assets/
-│   ├── style.css         design tokens + layout + responsive rules
-│   ├── main.js           scroll reveals, lightbox, live GitHub data
-│   └── shots/            screenshots (PNG + WebP, 1600px max)
+├── docs/                 ← the only thing GitHub Pages publishes
+│   ├── index.html        generated page — don't edit by hand
+│   └── assets/
+│       ├── style.css     design tokens + layout + responsive rules
+│       ├── main.js       scroll reveals, lightbox, live GitHub data
+│       └── shots/        screenshots (PNG + WebP, 1600px max)
+├── data/
+│   ├── site.json         all content: profile, links, projects, screenshots
+│   └── .backups/         a copy of site.json before every save
 ├── tools/
-│   ├── build.py          renders index.html from data/site.json
+│   ├── build.py          renders docs/index.html from data/site.json
 │   ├── admin.py          local server: site, editor and JSON API
 │   └── admin.html/.css/.js   the editor UI
-└── serve.sh              one command to run both
+├── serve.sh              edit + preview locally
+└── publish.sh            rebuild, commit, push
 ```
 
-## Use it
+`docs/` is the published site. `tools/` and `data/` sit outside it, so they are
+never served at a public URL — only visible if someone browses the repository.
+
+## The everyday loop
 
 ```bash
-./serve.sh
+cd ~/portfolio
+./serve.sh                 # site on :4500, editor on :4500/admin (opens itself)
+#   … edit, drop in screenshots, Ctrl/⌘S to save …
+./publish.sh "Add project X"   # rebuild, commit, push — live in ~30s
 ```
 
-- Site: <http://127.0.0.1:4500>
-- Editor: <http://127.0.0.1:4500/admin>
-
-The editor opens by itself. Both live on localhost only.
+That is the whole workflow: edit in the browser, save, publish. Nothing else to
+remember. `publish.sh` refuses to make an empty commit and tells you if nothing
+changed.
 
 ## Editing
 
@@ -51,11 +59,11 @@ Tips:
 - **Case study** = full-width row with a large screenshot in “Selected work”.
   **Card** = smaller entry in the grid below. The order in the list is the page order.
 - Drag a PNG/JPG onto the screenshots panel (or click it). Each upload is stored as
-  PNG plus WebP, resized to 1600px wide. The first image is the big one, the rest
-  become thumbnails.
+  PNG plus WebP, resized to 1600px wide, in `docs/assets/shots/`. The first image is
+  the big one, the rest become thumbnails.
 - Write `**bold**`, `*italic*` and `` `code` `` in descriptions and bio text.
-- `Ctrl/⌘ + S` saves. Saving writes `data/site.json`, rebuilds `index.html` and keeps
-  a backup in `data/.backups/` (last 25).
+- `Ctrl/⌘ + S` saves. Saving writes `data/site.json`, rebuilds `docs/index.html` and
+  keeps a backup in `data/.backups/` (last 25).
 - Deleting a project leaves its screenshots on disk; they show up under
   **Backup & JSON → Unused screenshots**, where you can delete them.
 
@@ -65,21 +73,22 @@ Tips:
 python3 tools/build.py            # rebuild after editing site.json by hand
 python3 tools/build.py --check    # render without writing, show warnings
 python3 tools/admin.py --port 4501 --no-browser
+./publish.sh "message"            # rebuild + commit + push
 ```
 
-## Publish
+## Publishing
 
-The published artifact is static: `index.html` + `assets/`. Nothing to build on the
-host. GitHub Pages:
+GitHub Pages serves the `docs/` folder of `main` (Settings → Pages → branch `main`,
+folder `/docs`). Nothing is built on the host — the page in git is the page served.
+
+To publish by hand instead of `./publish.sh`:
 
 ```bash
-git add -A && git commit -m "Content update"
-git remote add origin git@github.com:aimanniin/aimanniin.github.io.git
-git push -u origin main
+python3 tools/build.py
+git add -A && git commit -m "Update" && git push
 ```
 
-Settings → Pages → deploy from branch `main`, folder `/ (root)` → site appears at
-`https://aimanniin.github.io`. Any static host works the same way.
+To host it somewhere else, upload `docs/` (and only `docs/`) to any static host.
 
 ## Notes
 
@@ -89,6 +98,6 @@ Settings → Pages → deploy from branch `main`, folder `/ (root)` → site app
 - Images are lazy-loaded, the marquee pauses on hover, and everything respects
   `prefers-reduced-motion`.
 - The editor binds to `127.0.0.1`, validates uploads (image type, 12 MB cap) and only
-  writes `data/site.json`, `index.html` and `assets/shots/`.
-- Opening `index.html` straight from disk still works; only the live GitHub lookup
+  writes `data/site.json`, `docs/index.html` and `docs/assets/shots/`.
+- Opening `docs/index.html` straight from disk works; only the live GitHub lookup
   needs a server.

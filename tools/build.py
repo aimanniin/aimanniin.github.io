@@ -22,7 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "site.json"
-OUT = ROOT / "index.html"
+SITE = ROOT / "docs"          # the published folder: Pages serves this and nothing else
+OUT = SITE / "index.html"
 
 DOTS = {"wine", "gold", "cyan", "violet"}
 LAYOUTS = {"case", "card"}
@@ -109,7 +110,7 @@ def image_block(img: dict, *, sizes: str = "", lazy: bool = True, root: Path | N
     webp = str(img.get("webp") or "").strip()
     alt = img.get("alt") or ""
     warnings = warnings if warnings is not None else []
-    root = root or ROOT
+    root = root or SITE
 
     if src and not (root / src).exists():
         warnings.append(f"image missing on disk: {src}")
@@ -310,7 +311,7 @@ def marquee(data: dict, warnings: list) -> str:
         lazy = "" if hidden else ' loading="lazy"'
         return (
             f'        <figure class="shot"{attrs} data-full="{esc(img.get("src"))}">\n'
-            f'          {image_block(img, root=ROOT, warnings=warnings, lazy=False)}'
+            f'          {image_block(img, root=SITE, warnings=warnings, lazy=False)}' 
             f'\n          <figcaption><span>{esc(label)}</span></figcaption>\n'
             f"        </figure>"
         )
