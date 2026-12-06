@@ -251,9 +251,9 @@
       ]
     },
     {
-      "id": "resume",
+      "id": "resume-builder-with-ats",
       "layout": "case",
-      "name": "Resume Forge",
+      "name": "Resume Builder with ATS",
       "tagline": "React · ATS",
       "kicker": "Runs in the browser · no server",
       "dot": "gold",
@@ -263,15 +263,16 @@
         "Import an existing PDF: text is extracted in-browser with pdf.js, parsed into sections and bullets, and shown for review before it touches your résumé.",
         "Live ATS report — skeleton checklist, keyword coverage against a pasted job ad, structure warnings.",
         "DOCX and PDF export generated locally; everything persists in localStorage.",
-        "Five self-test suites wired to `npm test` for the parser, structure, exports and document writes."
+        "Five self-test suites wired to `npm test` for the parser, structure, exports and document writes.",
+        "Ideas for a blank Experience section: role-aware example bullets and a four-field builder, so a first draft never starts at zero."
       ],
       "stats": [
         {
-          "value": "9.2k",
+          "value": "9.9k",
           "label": "lines"
         },
         {
-          "value": "5",
+          "value": "6",
           "label": "test suites"
         },
         {
@@ -297,7 +298,7 @@
         {
           "src": "assets/shots/resume.png",
           "webp": "assets/shots/resume.webp",
-          "alt": "Resume Forge editor with editable contact and summary panels next to the rendered résumé and an ATS score.",
+          "alt": "Resume Builder with editable contact and summary panels next to the rendered résumé and an ATS score.",
           "caption": "Editor and live ATS score — the document beside the panel that builds it.",
           "thumbLabel": "resume forge · ATS builder"
         }

@@ -81,7 +81,7 @@
           <p class="index-label">Index</p>
           <ol>
             <li><a href="#jiedt"><span class="idx">01</span><span class="nm">JIEDT Journal</span><span class="tg">Next.js · Postgres</span></a></li>
-            <li><a href="#resume"><span class="idx">02</span><span class="nm">Resume Forge</span><span class="tg">React · ATS</span></a></li>
+            <li><a href="#resume-builder-with-ats"><span class="idx">02</span><span class="nm">Resume Builder with ATS</span><span class="tg">React · ATS</span></a></li>
             <li><a href="#nplus"><span class="idx">03</span><span class="nm">N+ Lab Trainer</span><span class="tg">offline JS</span></a></li>
             <li><a href="#more"><span class="idx">04</span><span class="nm">StudyMate</span><span class="tg">FastAPI · Ollama</span></a></li>
             <li><a href="#more"><span class="idx">05</span><span class="nm">qwen-webchat</span><span class="tg">llama.cpp</span></a></li>
@@ -104,7 +104,7 @@
           <figcaption><span>jiedt · journal platform</span></figcaption>
         </figure>
         <figure class="shot" data-full="assets/shots/resume.png">
-          <picture><source srcset="assets/shots/resume.webp" type="image/webp"><img src="assets/shots/resume.png" width="1512" height="950" alt="Resume Forge editor with editable contact and summary panels next to the rendered résumé and an ATS score."></picture>
+          <picture><source srcset="assets/shots/resume.webp" type="image/webp"><img src="assets/shots/resume.png" width="1512" height="950" alt="Resume Builder with editable contact and summary panels next to the rendered résumé and an ATS score."></picture>
           <figcaption><span>resume forge · ATS builder</span></figcaption>
         </figure>
         <figure class="shot" data-full="assets/shots/nplus-lab.png">
@@ -121,7 +121,7 @@
           <figcaption><span>jiedt · journal platform</span></figcaption>
         </figure>
         <figure class="shot" aria-hidden="true" data-full="assets/shots/resume.png">
-          <picture><source srcset="assets/shots/resume.webp" type="image/webp"><img src="assets/shots/resume.png" width="1512" height="950" alt="Resume Forge editor with editable contact and summary panels next to the rendered résumé and an ATS score."></picture>
+          <picture><source srcset="assets/shots/resume.webp" type="image/webp"><img src="assets/shots/resume.png" width="1512" height="950" alt="Resume Builder with editable contact and summary panels next to the rendered résumé and an ATS score."></picture>
           <figcaption><span>resume forge · ATS builder</span></figcaption>
         </figure>
         <figure class="shot" aria-hidden="true" data-full="assets/shots/nplus-lab.png">
@@ -175,16 +175,16 @@
           </p>
         </div>
       </article>
-      <article class="case flip reveal" id="resume">
+      <article class="case flip reveal" id="resume-builder-with-ats">
         <div class="case-media">
-          <button class="frame" data-full="assets/shots/resume.png" aria-label="Open Resume Forge screenshot full size">
-            <picture><source srcset="assets/shots/resume.webp" type="image/webp"><img src="assets/shots/resume.png" width="1512" height="950" alt="Resume Forge editor with editable contact and summary panels next to the rendered résumé and an ATS score." loading="lazy"></picture>
+          <button class="frame" data-full="assets/shots/resume.png" aria-label="Open Resume Builder with ATS screenshot full size">
+            <picture><source srcset="assets/shots/resume.webp" type="image/webp"><img src="assets/shots/resume.png" width="1512" height="950" alt="Resume Builder with editable contact and summary panels next to the rendered résumé and an ATS score." loading="lazy"></picture>
           </button>
           <p class="caption">Editor and live ATS score — the document beside the panel that builds it.</p>
         </div>
         <div class="case-body">
           <p class="case-kicker"><span class="dot gold"></span>Runs in the browser · no server</p>
-          <h3>Resume Forge</h3>
+          <h3>Resume Builder with ATS</h3>
           <p class="case-sub">An ATS-first résumé builder. Most &quot;pretty&quot; builders export documents an applicant tracking system mangles — this one starts from the parser.</p>
           <p>It renders only real, single-column text: no icon fonts, no text inside images, no letter-spaced headings that extract as <code>P R O F E S S I O N A L</code>. Then it scores the result the way a parser reads it, and says what is missing.</p>
           <ul class="ticks">
@@ -192,10 +192,11 @@
             <li>Live ATS report — skeleton checklist, keyword coverage against a pasted job ad, structure warnings.</li>
             <li>DOCX and PDF export generated locally; everything persists in localStorage.</li>
             <li>Five self-test suites wired to <code>npm test</code> for the parser, structure, exports and document writes.</li>
+            <li>Ideas for a blank Experience section: role-aware example bullets and a four-field builder, so a first draft never starts at zero.</li>
           </ul>
           <ul class="stats">
-            <li><b>9.2k</b><span>lines</span></li>
-            <li><b>5</b><span>test suites</span></li>
+            <li><b>9.9k</b><span>lines</span></li>
+            <li><b>6</b><span>test suites</span></li>
             <li><b>0</b><span>servers</span></li>
             <li><b>100</b><span>ATS score, demo doc</span></li>
           </ul>
